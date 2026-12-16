@@ -1,0 +1,20 @@
+ERP-Query dataset
+Copyright (c) 2026 TadReamk Limited
+
+The ERP-Query dataset in this repository is licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0).
+
+The dataset comprises the database schema (db/), the seed data (sql/), the table
+reference (schemas/*.md, all_tables.md), the 600 requests with their ground truth
+and the data splits (user_queries/), the baseline system prompts and results
+(baselines/), and the figures (figures/).
+
+You are free to share and adapt the dataset for any purpose, including
+commercially, provided that you give appropriate credit, provide a link to the
+licence, and indicate if changes were made.
+
+Summary: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The source code in this repository (the *.py scripts) is licensed under the MIT
+licence; see LICENSE.

@@ -43,6 +43,7 @@ system prompt and test results of a single-shot text-to-SQL baseline.
   - [6.1. Per request type](#61-per-request-type)
   - [6.2. Per difficulty](#62-per-difficulty)
 - [7. Status](#7-status)
+- [8. Licence](#8-licence)
 
 ## Repository contents
 
@@ -54,6 +55,7 @@ system prompt and test results of a single-shot text-to-SQL baseline.
 | [`user_queries/`](user_queries/) | 600 natural-language queries with machine-checkable ground truth | 600 files + validator |
 | [`db/schema.sql`](db/schema.sql) | DDL of the 28 tables (types, extensions, constraints), schema only | PostgreSQL 14 dump |
 | [`baselines/single_shot/`](baselines/single_shot/) | System prompt of the single-shot text-to-SQL baseline | template + rendered prompt |
+| [`LICENSE`](LICENSE), [`LICENSE-DATA`](LICENSE-DATA) | MIT for the code, CC BY 4.0 for the dataset | 2 files |
 
 All files target one PostgreSQL database built from `db/schema.sql` and the seed files in
 `sql/`; Section 1.1 shows how to build it.
@@ -656,6 +658,14 @@ in as `text`, so enum values in those columns were not checked. Re-run the apply
 
 **Two caveats.** Ground truth is pinned to the dataset as currently seeded — re-seeding
 invalidates every recorded answer, so re-run the validator after any change to `sql/`.
-And the query set has never been run against an agent: it is complete and internally
-consistent, but whether the difficulty tiers discriminate in practice is unknown until it
-grades something.
+The test split has been evaluated with the single-shot baseline in Section 2.
+
+---
+
+## 8. Licence
+
+- **Dataset** — the schema, seed data, table reference, requests with ground truth, splits,
+  baseline prompts and results, and figures — is licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [`LICENSE-DATA`](LICENSE-DATA).
+- **Code** — the `*.py` scripts (validator, generators, schema generator) — is licensed under
+  the MIT licence; see [`LICENSE`](LICENSE).

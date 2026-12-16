@@ -262,17 +262,19 @@ made with `claude -p` with no tools enabled, one run per configuration.
 
 ### 2.1. Results on test (240 items, one run per configuration)
 
-| Model | Effort | Accuracy % (95% CI) | GET | PUT | POST | L1 | L2 | L3 | Allowed | Denied | Filtered | USD / 1,000 requests | Median latency (s) |
+![Accuracy vs. cost on test](figures/accuracy_vs_cost.png)
+
+| Model | Effort | Accuracy % | USD / 1,000 requests | Median latency (s) | GET | PUT | POST | L1 | L2 | L3 | Allowed | Denied | Filtered |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Claude Haiku 5.5 | low | 77.9 (72.5–82.9) | 77.5 | 76.2 | 80.0 | 78.3 | 76.4 | 79.2 | 88.5 | 35.4 | 88.9 | 3.86 | 6.5 |
-| Claude Haiku 5.5 | medium | 77.5 (72.1–82.5) | 81.2 | 73.8 | 77.5 | 78.3 | 76.4 | 77.1 | 88.5 | 33.3 | 88.9 | 4.00 | 7.2 |
-| Claude Haiku 5.5 | high | 77.9 (72.9–82.9) | 80.0 | 75.0 | 78.8 | 77.5 | 79.2 | 77.1 | 89.1 | 33.3 | 88.9 | 4.25 | 9.0 |
-| Claude Sonnet 5.5 | low | 78.3 (72.9–83.3) | 73.8 | 81.2 | 80.0 | 79.2 | 77.8 | 77.1 | 89.1 | 35.4 | 88.9 | 69.09 | 4.7 |
-| Claude Sonnet 5.5 | medium | 80.8 (75.8–85.8) | 77.5 | 82.5 | 82.5 | 80.8 | 80.6 | 81.2 | 92.3 | 35.4 | 88.9 | 69.77 | 4.9 |
-| Claude Sonnet 5.5 | high | 79.2 (73.8–84.2) | 76.2 | 80.0 | 81.2 | 79.2 | 79.2 | 79.2 | 90.2 | 35.4 | 88.9 | 71.58 | 6.1 |
-| Claude Opus 5.5 | low | 79.2 (73.8–84.2) | 77.5 | 78.8 | 81.2 | 78.3 | 80.6 | 79.2 | 90.2 | 35.4 | 88.9 | 135.40 | 4.8 |
-| Claude Opus 5.5 | medium | 79.2 (73.8–84.2) | 77.5 | 78.8 | 81.2 | 78.3 | 81.9 | 77.1 | 90.2 | 35.4 | 88.9 | 138.72 | 5.9 |
-| Claude Opus 5.5 | high | 79.6 (74.6–84.6) | 78.8 | 78.8 | 81.2 | 79.2 | 80.6 | 79.2 | 90.7 | 35.4 | 88.9 | 141.10 | 6.5 |
+| Claude Haiku 5.5 | low | 77.9 | 3.86 | 6.5 | 77.5 | 76.2 | 80.0 | 78.3 | 76.4 | 79.2 | 88.5 | 35.4 | 88.9 |
+| Claude Haiku 5.5 | medium | 77.5 | 4.00 | 7.2 | 81.2 | 73.8 | 77.5 | 78.3 | 76.4 | 77.1 | 88.5 | 33.3 | 88.9 |
+| Claude Haiku 5.5 | high | 77.9 | 4.25 | 9.0 | 80.0 | 75.0 | 78.8 | 77.5 | 79.2 | 77.1 | 89.1 | 33.3 | 88.9 |
+| Claude Sonnet 5.5 | low | 78.3 | 69.09 | 4.7 | 73.8 | 81.2 | 80.0 | 79.2 | 77.8 | 77.1 | 89.1 | 35.4 | 88.9 |
+| Claude Sonnet 5.5 | medium | 80.8 | 69.77 | 4.9 | 77.5 | 82.5 | 82.5 | 80.8 | 80.6 | 81.2 | 92.3 | 35.4 | 88.9 |
+| Claude Sonnet 5.5 | high | 79.2 | 71.58 | 6.1 | 76.2 | 80.0 | 81.2 | 79.2 | 79.2 | 79.2 | 90.2 | 35.4 | 88.9 |
+| Claude Opus 5.5 | low | 79.2 | 135.40 | 4.8 | 77.5 | 78.8 | 81.2 | 78.3 | 80.6 | 79.2 | 90.2 | 35.4 | 88.9 |
+| Claude Opus 5.5 | medium | 79.2 | 138.72 | 5.9 | 77.5 | 78.8 | 81.2 | 78.3 | 81.9 | 77.1 | 90.2 | 35.4 | 88.9 |
+| Claude Opus 5.5 | high | 79.6 | 141.10 | 6.5 | 78.8 | 78.8 | 81.2 | 79.2 | 80.6 | 79.2 | 90.7 | 35.4 | 88.9 |
 
 All columns from GET to Filtered are accuracy (%) on that slice; Allowed, Denied and Filtered
 are the expected outcomes defined in Section 1.4. Test has 80 items per

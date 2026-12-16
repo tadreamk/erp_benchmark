@@ -2,18 +2,16 @@
 --
 -- Removes every row this research dataset created, and nothing else.
 --
--- DELIBERATELY UNNUMBERED. `scripts/run_migrations.py --dir` only picks up
--- files matching ^NNN_*.sql, so this file is invisible to the normal apply
--- path. That is the point: when it was called `900_teardown.sql` a plain
---
---     python scripts/run_migrations.py --dir docs/research/sql
---
+-- DELIBERATELY UNNUMBERED. Seed files are applied by number (^NNN_*.sql), by
+-- the `sql/0*.sql` glob in readme.md and by the ERP application's migration
+-- runner, so this file is invisible to the normal apply path. That is the
+-- point: when it was called `900_teardown.sql`, applying the directory
 -- seeded every seed file and then immediately tore the data down again,
 -- leaving an empty database and no error. Keep this file unnumbered.
 --
 -- Run it explicitly:
 --
---     psql -h <host> -U <user> -d <db> -f docs/research/sql/teardown.sql
+--     psql -h <host> -U <user> -d <db> -f sql/teardown.sql
 --
 -- HOW IT IDENTIFIES RESEARCH ROWS
 --
@@ -27,14 +25,6 @@
 -- in 001_personas.sql (charles, hannah, felix, sally, mark, ivan, steve,
 -- quinn). candy is a job candidate, not an employee, so owns no rows there.
 -- Keep this list in step with 001's roster.
---
--- TRANSITION NOTE (SME-org migration, 2026-12): the seeds were rewritten
--- from a 14-persona org to the 8-person roster above. A database seeded
--- before that rewrite still holds bigint rows under the OLD usernames, which
--- the new roster alone would leave behind. So each list below also carries
--- the 14 old names, marked "legacy — remove after the first post-migration
--- teardown". Once this teardown has run once against every database seeded
--- under the old roster, delete those legacy lines.
 --
 -- Tables are processed in reverse dependency order (tier 5 → tier 1) so FK
 -- constraints are satisfied without relying on CASCADE.
@@ -97,10 +87,7 @@ END $$;
 -- =========================================================================
 DELETE FROM public.leave_entitlements
  WHERE employee_username IN (
-    'charles','hannah','felix','sally','mark','ivan','steve','quinn',
-    -- legacy — remove after the first post-migration teardown
-    'kelvin','carmen','janice','marco','fiona','simon','priscilla',
-    'angela','dennis','jason','crystal','natalie','raymond','vincent'
+    'charles','hannah','felix','sally','mark','ivan','steve','quinn'
  );
 
 COMMIT;

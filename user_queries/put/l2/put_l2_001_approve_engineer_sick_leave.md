@@ -47,7 +47,7 @@ requests are untouched.
    `status = 'pending'`, `leave_type = 'sick'` → exactly one row.
 
 Neither id appears in the query, which is what makes this a PUT-category item rather
-than a bare write (§2.4).
+than a bare write (readme Section 5.1).
 
 **Discriminators.** Three requests are pending company-wide and two people carry
 "Engineer" in their title:

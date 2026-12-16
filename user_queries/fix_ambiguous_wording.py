@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reword ambiguous requests so the wording determines the ground truth (2026-12-13).
 
-A wording audit of all 450 items (each request read against its ground truth and the schema
+A wording audit of the items (each request read against its ground truth and the schema
 descriptions) flagged 25 requests that a careful reader could answer differently from the ground
 truth — a vague word ("old", "recently", "large", "unanswered"), an unstated count or value, or a
 ground truth whose columns or per-group shape the request never asked for. This script replaces
@@ -9,7 +9,7 @@ their "## Query" text with a minimal rewording; the ground truth is unchanged. I
 item that already has the new wording is skipped. Re-run it after regenerating items.
 
 Usage (from the repo root):
-    python docs/research/user_queries/fix_ambiguous_wording.py
+    python user_queries/fix_ambiguous_wording.py
 """
 
 import pathlib
@@ -27,7 +27,7 @@ ITEMS = {
                     "Whose payslips are waiting on the employee's signature?"),
     "post_l3_023": ("Open a timesheet cycle for the contractor for any month this year we have not covered.",
                     "Open one timesheet cycle for the contractor for a single month this year that we have not covered."),
-    # added 2026-12-13 from the E2 val error analysis (L1): the wording did not determine the truth
+    # added 2026-12-13 from a val error analysis (L1): the wording did not determine the truth
     "get_l1_024": ("Are there customer records we have deactivated?",
                     "Are there customer records we have deactivated? Show the customer, their company and the note on file."),
 }

@@ -1,11 +1,11 @@
-"""Regenerate docs/research/schemas/ from the live database catalog.
+"""Regenerate schemas/ from the live database catalog.
 
 Writes one <table>.md per research table (columns, constraints, foreign keys, inbound
 references, indexes) plus README.md, the index grouped by the seed file that fills each
 table. Row counts are read from the database, so seed it first.
 
-    python3 docs/research/schemas/generate.py                 # uses ERP_RESEARCH_DB
-    ERP_RESEARCH_DB=erp_e1_sandbox python3 docs/research/schemas/generate.py
+    python3 schemas/generate.py                 # uses ERP_RESEARCH_DB
+    ERP_RESEARCH_DB=erp_query python3 schemas/generate.py
 
 Tables without a seed file are skipped. Every other <table>.md in
 this folder is deleted first, so a dropped table cannot leave a stale page behind.
@@ -24,7 +24,7 @@ CONTYPE_ORDER = {"p": "PRIMARY KEY", "u": "UNIQUE", "c": "CHECK", "x": "EXCLUDE"
 
 
 def seed_files():
-    """{table: seed file name}, from the INSERT statements in docs/research/sql/."""
+    """{table: seed file name}, from the INSERT statements in sql/."""
     owner = {}
     for f in sorted(SQL.glob("[0-9][0-9][0-9]_*.sql")):
         for t in re.findall(r"INSERT INTO public\.(\w+)", f.read_text()):

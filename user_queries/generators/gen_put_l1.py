@@ -9,7 +9,7 @@ before/after table, and the row counts quoted in the prose.
 
 Nothing is written to the database. The "after" column is derived from the
 declared `changes`, so generating this bucket never mutates the baseline — the
-isolation protocol in the plan's §9 applies when the set is *executed*, not when
+isolation protocol in readme.md Section 5.7 applies when the set is *executed*, not when
 it is authored.
 
 Hard check: every `target_sql` must return exactly one row. A target that

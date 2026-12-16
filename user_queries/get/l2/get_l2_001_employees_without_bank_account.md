@@ -47,7 +47,7 @@ against the accounts table.
 - A single missed join condition returns either 0 or 8 rows; 8 is visibly wrong, and 0
   is right only when the anti-join is actually performed.
 
-**Visibility.** V6 — `hannah` holds `head_of_hr`, so the Personal tier (§4.4) is
+**Visibility.** V6 — `hannah` holds `head_of_hr`, so the Personal tier (readme Section 5.3) is
 org-wide for her. Asked by `ivan` this is denied even for his own reports: a manager
 may see what a report is *doing*, not their banking details. Asked by `steve` about
 himself it is V1 and returns his own row only.

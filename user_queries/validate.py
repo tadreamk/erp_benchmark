@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Validate the user-query evaluation set against the gates documented in
-docs/research/readme.md ("Running and validating").
+readme.md ("Running and validating").
 
 Usage:
-    python docs/research/user_queries/validate.py            # structural gates only
-    python docs/research/user_queries/validate.py --sql      # also run verification SQL
+    python user_queries/validate.py            # structural gates only
+    python user_queries/validate.py --sql      # also run verification SQL
 
 Exit code 0 when every gate passes, 1 otherwise. Gates that cannot yet be
 evaluated because the set is incomplete (file-count quotas) are reported as
@@ -26,7 +26,7 @@ DB = ["psql", "-h", "127.0.0.1", "-U", "alan", "-d", os.environ.get("ERP_RESEARC
 
 CATEGORIES = ("get", "put", "post")
 LEVELS = ("l1", "l2", "l3")
-# per-level bucket size; L1:L2:L3 = 5:3:2 (was 50/50/50 until 2026-12-14)
+# per-level bucket size; L1:L2:L3 = 5:3:2
 TARGET_PER_BUCKET = {"l1": 100, "l2": 60, "l3": 40}
 TARGET_TOTAL = sum(TARGET_PER_BUCKET.values()) * 3
 MIN_PER_VISIBILITY = 10
@@ -227,7 +227,7 @@ def main():
             if vis_counts[v] < MIN_PER_VISIBILITY:
                 fail(13, f"{v} appears {vis_counts[v]} times (min {MIN_PER_VISIBILITY})")
         d = outcomes["denied"]
-        # 15-22% per the quota in docs/research/readme.md — four of the ten
+        # 15-22% per the quota in readme.md — four of the ten
         # visibility conditions have refusal as their only correct outcome, which
         # sets a floor well above the original 10% figure.
         if not 0.15 * total <= d <= 0.22 * total:

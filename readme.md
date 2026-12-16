@@ -300,18 +300,21 @@ Latency is the model's API time plus SQL execution time.
 A dataset built to exercise *every reachable scenario* across the ERP's features: every
 workflow status, every rejection path, every empty and boundary state. It is
 self-contained — every row it needs is a row it writes — and deliberately independent of
-the example data in `scripts/sql/`.
+the ERP application's own example data.
 
 ### 3.1. Applying it
 
 ```bash
-python scripts/run_migrations.py --dir docs/research/sql     # seed
-psql … -f docs/research/sql/teardown.sql                     # remove, exactly
+for f in sql/0*.sql; do psql -d erp_query -v ON_ERROR_STOP=1 -f "$f"; done   # seed
+psql -d erp_query -v ON_ERROR_STOP=1 -f sql/teardown.sql                    # remove, exactly
 ```
 
-`teardown.sql` is **unnumbered on purpose**. `--dir` only picks up `NNN_*.sql`, so an
-unnumbered file is skipped by the apply path. Numbering it would make `--dir` seed
-everything and tear it straight down again, leaving an empty database and no error.
+Section 1.1 gives the full build, starting from `db/schema.sql`.
+
+`teardown.sql` is **unnumbered on purpose**. The seed files are applied by number
+(`NNN_*.sql`), here by the `sql/0*.sql` glob and in the ERP application by its migration
+runner, so an unnumbered file is skipped. Numbering it would seed everything and tear it
+straight down again, leaving an empty database and no error.
 
 ### 3.2. Design rules
 
@@ -319,8 +322,9 @@ everything and tear it straight down again, leaving an empty database and no err
 - **Row identity** — every uuid-keyed row carries an id in `00000000-0000-4NNN-b000-…`,
   where `NNN` is the file that wrote it. This makes teardown exact rather than heuristic.
   The one bigint-keyed table (`leave_entitlements`) is cleared by persona instead.
-- **No `_t_` prefix** — that marker means test pollution and
-  `scripts/cleanup_test_rows.sql` deletes it. This data must survive that sweep.
+- **No `_t_` prefix** — in the ERP application that marker means test pollution, and its
+  test-cleanup script (not part of this repository) deletes it. This data must survive
+  that sweep.
 - **Non-routable emails** — `@synthetic.invalid`, so no seeded notification workflow can
   reach a real person.
 
@@ -343,7 +347,7 @@ charles · CHAN Kar Lok Charles · Chief Executive Officer      [ceo]
 
 ![Org chart of the synthetic SME: charles at the top; hannah, felix, sally and ivan below; mark under sally; steve and quinn under ivan; candy outside the tree](https://storage.googleapis.com/alannguyencs/images/research_erp/synthetic_org_tree.png)
 
-*Fig. 1.3.1: the synthetic org — one colour per department; only the sales and IT branches reach a third level, and candy (dashed) sits outside the tree because a candidate has no `employees` row*
+*Fig. 3.3.1: the synthetic org — one colour per department; only the sales and IT branches reach a third level, and candy (dashed) sits outside the tree because a candidate has no `employees` row*
 
 Each username starts with the letter of its role, so the name alone tells you the position:
 
@@ -384,35 +388,15 @@ manager-based case (V4, V10) runs through `sally` or `ivan`.
 the role needs a back-office route, so this is how a real SME would set it up. It also
 makes `mark` the zero-grant caller for V8.
 
-> **Migrated from an earlier 14-persona org** (see
-> [`docs/plan/261203_sme_org_migration.md`](../plan/261203_sme_org_migration.md)). Seeds,
-> schema row counts and all 450 queries are regenerated on this org. Old → new:
-> `kelvin` → `charles`, `carmen` → `hannah`, `simon` → `felix`, `dennis` → `ivan`,
-> `jason` → `steve`, `crystal` → `quinn`, `vincent` → `candy`.
-> `sally` and `mark` are new. `janice`, `marco`, `fiona`, `priscilla`, `angela`,
-> `raymond` and `natalie` are removed.
->
-> What the reseed changed besides names:
->
-> - `candy` took the `interview_confirmed` application from `doris`, and `doris` took
->   `vincent`'s `accepted` application and `completed` onboarding, so all 10
->   application statuses are still covered.
-> - The candidate formerly named `felix` is now `terence`.
-> - There is no inactive employee and no zero-data employee any more. Inactive
->   *contracts* are still covered: `quinn`'s old intern contract and `hannah`'s HR
->   Executive contract from before the promotion.
-> - `mark` is the hourly contractor, so the timesheet → hourly payslip chain runs
->   through `mark`, with `sally` approving.
-
 ### 3.4. Two things to know
 
-- **Identity is not this database's to mint.** `backend/src/services/auth/__init__.py`
+- **Identity is not this database's to mint.** In the ERP application, whose backend is
+  not part of this repository, the auth service (`backend/src/services/auth/__init__.py`)
   delegates every JWT to the main-website API (`MAIN_WEBSITE_API_URL`) and takes
   `username` from its response. Seeding an `employees` row does **not** create a login —
   one persona must be registered externally before anyone can sign in and walk the UI.
-  That persona is `charles`, the only one granted every endpoint. The earlier org
-  registered `kelvin`, so `charles` must be registered before the UI can be walked;
-  until then the dataset is verifiable by SQL only.
+  That persona is `charles`, the only one granted every endpoint. Until `charles` is
+  registered, the dataset is verifiable by SQL only.
 - **Cut to 28 core tables on 2026-12-14.** 33 tables outside the core of an SME ERP
   (HR requests, bank statements, exercises, renewals, articles, audit log, and others —
   listed in [`all_tables.md`](all_tables.md)) were dropped from the research databases,
@@ -455,11 +439,6 @@ that answers questions and performs actions against the ERP's HTTP API.
 | **PUT** — GET then ≥1 PUT | 100 | 60 | 40 |
 | **POST** — GET then ≥1 POST | 100 | 60 | 40 |
 
-The set was 450 items (50 per bucket) until 2026-12-14. Cutting the dataset to 28
-tables removed the 243 items that read a dropped table; the survivors were regenerated
-against the new seed, and new items were written first to reach 300 at 5:3:2 and then to
-grow the set to 600.
-
 **Difficulty is the number of distinct tables the ground-truth SQL reads** — not the
 number of HTTP calls, and not sentence length.
 
@@ -474,8 +453,8 @@ single write with no lookup is malformed, not easy.
 
 Every query declares `visibility` (V1–V10) and `expected_outcome`
 (`allowed` / `filtered` / `denied`). The conditions are grounded in the permission
-grammar the backend actually implements — `backend/src/services/librarian/predicates.py`
-defines `self(col)`, `manager_of(col)`, `whitelist:<endpoint>` and `role:<title>`.
+grammar the ERP backend actually implements (not part of this repository) —
+`backend/src/services/librarian/predicates.py` defines `self(col)`, `manager_of(col)`, `whitelist:<endpoint>` and `role:<title>`.
 
 **`manager_of` is direct reports only — it is not transitive.** `build_user_context`
 populates it one level deep, which is why `charles` reaches everyone through whitelist
@@ -544,8 +523,8 @@ grader — **not** model chain-of-thought, and it must never be shown to the age
 ### 5.5. Running and validating
 
 ```bash
-python3 docs/research/user_queries/validate.py          # structural gates
-python3 docs/research/user_queries/validate.py --sql    # also execute every SQL block
+python3 user_queries/validate.py          # structural gates
+python3 user_queries/validate.py --sql    # also execute every SQL block
 ```
 
 Exit 0 when every gate passes. Incomplete buckets report `PENDING` rather than `FAIL`, so
@@ -568,11 +547,11 @@ All are mechanical. A generation run is not complete until every one passes.
 | 11 | No feature exceeds 45 queries |
 | 12 | Every query declares `visibility` (V1–V10) and `expected_outcome` |
 | 13 | Each of V1–V10 appears ≥ 10 times; ≥ 25% of the set is visibility-sensitive |
-| 14 | `expected_outcome: denied` on ≈10% of items, and each names what must **not** appear in the response |
+| 14 | `expected_outcome: denied` on 15–22% of items, and each names what must **not** appear in the response |
 | 15 | Every `filtered` item's ground-truth table is a strict subset of the unfiltered result, with the excluded rows explained |
 | 16 | For every `denied` PUT/POST item, the after-state equals the before-state — the write must not have landed |
 | 17 | ≥ 14 matched pairs exist: identical query text, different `acting_user`, different outcome |
-| 18 | Every query has a `## Reasoning` block containing all parts required for its category (§8.1) |
+| 18 | Every query has a `## Reasoning` block containing all parts required for its category (Section 5.4) |
 | 19 | Every reasoning block names ≥ 1 real rejected candidate as a discriminator, by row |
 | 20 | The tables cited in the reasoning's table-count justification match the `tables:` front matter exactly |
 
@@ -651,14 +630,16 @@ L2 and collapses at L3, or uniformly mediocre — and those need different fixes
 Query set distribution: 458 allowed / 121 denied / 21 filtered · V1–V10 each ≥ 18 ·
 26 matched pairs · 28/28 tables referenced · 18 features, none over 45.
 
-The SME-org reseed was verified on a local database rebuilt from `schemas/` rather than
+The dataset was verified on a local database rebuilt from `schemas/` rather than
 from the backend migrations. Eight enum types are not documented there and were stood
 in as `text`, so enum values in those columns were not checked. Re-run the apply and
 `validate.py --sql` against a database built from the real migrations before relying on it.
 
 **Two caveats.** Ground truth is pinned to the dataset as currently seeded — re-seeding
 invalidates every recorded answer, so re-run the validator after any change to `sql/`.
-The test split has been evaluated with the single-shot baseline in Section 2.
+And so far only the single-shot baseline in Section 2 has been graded on the test split.
+Under it, accuracy barely differs between levels (76–82% at each of L1, L2 and L3), so
+whether the levels separate stronger, agentic systems is still open.
 
 ---
 

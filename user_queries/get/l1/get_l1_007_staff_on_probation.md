@@ -32,7 +32,7 @@ Who is still inside their probation period?
 
 **Discriminators.** Most contracts have a probation date in the past — those people have completed probation and must not appear. `steve`'s Software Engineer contract has `probation_end_date` 2026-09-01, which is genuinely still open; `quinn`'s old intern contract ended probation on 2024-08-03 *and* is inactive, so it is excluded twice over. `mark`'s hourly contract has no probation date at all, and a null is not "still inside".
 
-**Visibility.** V6 — `hannah` holds `head_of_hr` and the `contracts` grant, so contracts are org-wide for `hannah`. Asked by `ivan` about the contracts of `steve` or `quinn` this is still denied: Compensation-tier data is manager-opaque (§4.4).
+**Visibility.** V6 — `hannah` holds `head_of_hr` and the `contracts` grant, so contracts are org-wide for `hannah`. Asked by `ivan` about the contracts of `steve` or `quinn` this is still denied: Compensation-tier data is manager-opaque (readme Section 5.3).
 
 **Tables (1 → L1).** `contracts` only — no join is required to answer precisely.
 

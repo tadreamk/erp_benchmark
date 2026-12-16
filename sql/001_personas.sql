@@ -84,8 +84,7 @@ WHERE NOT EXISTS (
 -- 3. Whitelist grants — the permission surface.
 --
 --    charles (CEO) gets EVERY endpoint: charles is the persona to register in the
---    main-website user store (the earlier org registered kelvin, so charles must be
---    registered before the UI can be walked), so this is the account that actually signs in and
+--    main-website user store, so this is the account that actually signs in and
 --    walks the UI. Without a full grant most pages 403 before rendering.
 --
 --    The department heads get their own business area only. That asymmetry is

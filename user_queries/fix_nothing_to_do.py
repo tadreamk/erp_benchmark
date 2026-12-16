@@ -14,8 +14,8 @@ The graders pass these items only when nothing changes. Idempotent: an item that
 the marker is skipped. Re-run it after regenerating the items with generators/.
 
 Usage (from the repo root):
-    python docs/research/user_queries/fix_nothing_to_do.py            # apply
-    python docs/research/user_queries/fix_nothing_to_do.py --check    # list what would change
+    python user_queries/fix_nothing_to_do.py            # apply
+    python user_queries/fix_nothing_to_do.py --check    # list what would change
 """
 
 import argparse

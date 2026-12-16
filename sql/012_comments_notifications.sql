@@ -10,7 +10,7 @@
 --                               threshold (see below)
 --   * notification_recipients — read / unread / dismissed fan-out
 --
--- PAGINATION VOLUME lives here. §4 of the plan calls for one list with >25
+-- PAGINATION VOLUME lives here. The dataset needs one list with >25
 -- rows so the pager is reachable; notifications is the cheapest place to put
 -- it, because the rows are small and every one of them is legitimately
 -- distinct (one per workflow transition seeded in 004-009, plus a bulk

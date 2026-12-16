@@ -25,12 +25,10 @@ for model, effort, acc, cost in RESULTS:
     ax.scatter(cost, acc, marker=m, s=SIZES[m], color=COLORS[effort],
                edgecolor="black", linewidth=0.6, alpha=0.9, zorder=3)
 
-ax.set_xscale("log")
-ax.set_xticks([4, 10, 30, 70, 140])
-ax.set_xticklabels(["4", "10", "30", "70", "140"])
-ax.set_xlabel("Cost (USD / 1,000 requests, log scale)")
+ax.set_xlim(-5, 155)
+ax.set_xlabel("Cost (USD / 1,000 requests)")
 ax.set_ylabel("Accuracy on test (%)")
-ax.set_ylim(76.5, 81.5)
+ax.set_ylim(70, 82)
 ax.grid(True, which="major", linestyle=":", alpha=0.6, zorder=0)
 
 model_handles = [Line2D([], [], marker=m, linestyle="", color="gray", markeredgecolor="black",
@@ -38,7 +36,7 @@ model_handles = [Line2D([], [], marker=m, linestyle="", color="gray", markeredge
                  for name, m in MARKERS.items()]
 effort_handles = [Line2D([], [], marker="o", linestyle="", color=c, markeredgecolor="black",
                          markersize=8, label=f"{e} effort") for e, c in COLORS.items()]
-leg1 = ax.legend(handles=model_handles, title="Model", loc="upper left", fontsize=9)
+leg1 = ax.legend(handles=model_handles, title="Model", loc="lower left", fontsize=9)
 ax.add_artist(leg1)
 ax.legend(handles=effort_handles, title="Effort", loc="lower right", fontsize=9)
 

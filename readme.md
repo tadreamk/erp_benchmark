@@ -1,13 +1,13 @@
-# ERP-Query: a permission-aware benchmark for LLM agents over an ERP database
+# ERP Benchmark Dataset: permission-aware evaluation of LLM agents over an ERP database
 
-ERP-Query evaluates whether a large language model (LLM) system can fulfil an employee's
-natural-language request against an enterprise resource planning (ERP) database **correctly
-and within that employee's access rights**. It contains 600 requests (reads, updates and
-creations) over a synthetic 28-table ERP database for a small organisation. Each request is
-issued by a named employee and labelled with one of ten permission-based visibility
-conditions and an expected outcome: the system must answer in full, return only the
-permitted part, or refuse. Every expected answer was computed by executing SQL against the
-seeded database, so grading is fully automatic.
+The ERP Benchmark Dataset evaluates whether a large language model (LLM) system can fulfil
+an employee's natural-language request against an enterprise resource planning (ERP)
+database **correctly and within that employee's access rights**. It contains 600 requests
+(reads, updates and creations) over a synthetic 28-table ERP database for a small
+organisation. Each request is issued by a named employee and labelled with one of ten
+permission-based visibility conditions and an expected outcome: the system must answer in
+full, return only the permitted part, or refuse. Every expected answer was computed by
+executing SQL against the seeded database, so grading is fully automatic.
 
 This repository contains the database (schema and seed data), the 600 requests with ground
 truth and fixed train / validation / test splits, a validator, an evaluation guide, and the
@@ -64,8 +64,8 @@ All files target one PostgreSQL database built from `db/schema.sql` and the seed
 
 ## 1. Evaluation guide
 
-How to evaluate a system on ERP-Query so that its results are comparable with the
-baseline below.
+How to evaluate a system on the ERP Benchmark Dataset so that its results are comparable
+with the baseline below.
 
 ### 1.1. Build the database
 

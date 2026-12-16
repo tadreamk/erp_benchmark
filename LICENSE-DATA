@@ -1,8 +1,8 @@
-ERP-Query dataset
+ERP Benchmark Dataset
 Copyright (c) 2026 TadReamk Limited
 
-The ERP-Query dataset in this repository is licensed under the Creative Commons
-Attribution 4.0 International licence (CC BY 4.0).
+The ERP Benchmark Dataset in this repository is licensed under the Creative
+Commons Attribution 4.0 International licence (CC BY 4.0).
 
 The dataset comprises the database schema (db/), the seed data (sql/), the table
 reference (schemas/*.md, all_tables.md), the 600 requests with their ground truth
